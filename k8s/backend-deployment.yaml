@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neurotwin-backend
+  labels:
+    app: neurotwin-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: neurotwin-backend
+  template:
+    metadata:
+      labels:
+        app: neurotwin-backend
+    spec:
+      containers:
+      - name: neurotwin-backend
+        image: neurotwin/backend:latest
+        ports:
+        - containerPort: 8000
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2"
+            # In production, we'd request GPUs for inference:
+            # nvidia.com/gpu: 1
+          limits:
+            memory: "8Gi"
+            cpu: "4"
+        env:
+        - name: ENVIRONMENT
+          value: "production"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neurotwin-backend-svc
+spec:
+  selector:
+    app: neurotwin-backend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: ClusterIP

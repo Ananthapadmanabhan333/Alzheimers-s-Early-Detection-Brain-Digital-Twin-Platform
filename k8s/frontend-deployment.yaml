@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neurotwin-frontend
+  labels:
+    app: neurotwin-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: neurotwin-frontend
+  template:
+    metadata:
+      labels:
+        app: neurotwin-frontend
+    spec:
+      containers:
+      - name: neurotwin-frontend
+        image: neurotwin/frontend:latest
+        ports:
+        - containerPort: 5173
+        env:
+        - name: VITE_API_URL
+          value: "http://api.neurotwin.medical" # Production domain
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: neurotwin-frontend-svc
+spec:
+  selector:
+    app: neurotwin-frontend
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5173
+  type: LoadBalancer

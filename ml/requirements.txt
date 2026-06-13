@@ -1,0 +1,13 @@
+mlflow
+dvc
+torch
+torchvision
+torchaudio
+monai
+pandas
+numpy
+scikit-learn
+optuna
+pytorch-lightning
+nibabel
+tqdm
