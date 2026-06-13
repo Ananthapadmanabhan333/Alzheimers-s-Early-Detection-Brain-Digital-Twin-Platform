@@ -68,5 +68,4 @@ python train.py
 ## 📚 Documentation
 For detailed information on the methodologies and system architecture, please refer to the draft research paper located in `research/paper_draft.md`.
 
-## 📄 License
-This project is licensed under the MIT License - see the LICENSE file for details.
+Built by Ananthapadmanabhan 
